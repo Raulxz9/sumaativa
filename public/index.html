@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sumaativa - Plataforma Premium de Gestión de Tareas y Clima">
+    <title>Sumaativa | Gestión Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="glass-panel">
+            <h1 class="gradient-text">Bienvenido a Sumaativa</h1>
+            <p class="subtitle">Ingresa para gestionar tus tareas y tu día.</p>
+            
+            <div class="tabs">
+                <button id="tab-login" class="tab active" onclick="switchTab('login')">Iniciar Sesión</button>
+                <button id="tab-register" class="tab" onclick="switchTab('register')">Registro</button>
+            </div>
+            
+            <form id="login-form" class="form-active">
+                <input type="email" id="login-email" placeholder="Correo Electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            
+            <form id="register-form" class="form-hidden">
+                <input type="text" id="register-name" placeholder="Nombre Completo" required>
+                <input type="email" id="register-email" placeholder="Correo Electrónico" required>
+                <input type="password" id="register-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary">Registrarse</button>
+            </form>
+            <div id="auth-message" class="message"></div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section id="dashboard-section" class="hidden">
+            <header class="dashboard-header">
+                <h2>Hola, <span id="user-name"></span></h2>
+                <button id="btn-logout" class="btn-secondary">Cerrar Sesión</button>
+            </header>
+            
+            <div class="dashboard-grid">
+                <!-- Weather Widget -->
+                <div class="widget weather-widget glass-panel">
+                    <h3>Clima Actual</h3>
+                    <div id="weather-data" class="weather-content">
+                        <div class="spinner"></div>
+                        <p>Cargando clima...</p>
+                    </div>
+                </div>
+                
+                <!-- Tasks Widget -->
+                <div class="widget tasks-widget glass-panel">
+                    <h3>Tus Tareas</h3>
+                    <form id="task-form">
+                        <input type="text" id="task-title" placeholder="¿Qué necesitas hacer?" required>
+                        <button type="submit" class="btn-primary">Agregar</button>
+                    </form>
+                    <ul id="task-list" class="task-list">
+                        <!-- Tasks will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
