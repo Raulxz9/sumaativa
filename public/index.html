@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" title="Cambiar Tema">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+
+    <div id="toast-container"></div>
+    
     <div class="app-container">
         <!-- Auth Section -->
         <section id="auth-section" class="glass-panel">
@@ -21,18 +28,32 @@
             </div>
             
             <form id="login-form" class="form-active">
-                <input type="email" id="login-email" placeholder="Correo Electrónico" required>
-                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <div class="input-group">
+                    <input type="email" id="login-email" required placeholder=" ">
+                    <label for="login-email">Correo Electrónico</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" required placeholder=" ">
+                    <label for="login-password">Contraseña</label>
+                </div>
                 <button type="submit" class="btn-primary">Entrar</button>
             </form>
             
             <form id="register-form" class="form-hidden">
-                <input type="text" id="register-name" placeholder="Nombre Completo" required>
-                <input type="email" id="register-email" placeholder="Correo Electrónico" required>
-                <input type="password" id="register-password" placeholder="Contraseña" required>
+                <div class="input-group">
+                    <input type="text" id="register-name" required placeholder=" ">
+                    <label for="register-name">Nombre Completo</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="register-email" required placeholder=" ">
+                    <label for="register-email">Correo Electrónico</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="register-password" required placeholder=" ">
+                    <label for="register-password">Contraseña</label>
+                </div>
                 <button type="submit" class="btn-primary">Registrarse</button>
             </form>
-            <div id="auth-message" class="message"></div>
         </section>
 
         <!-- Main Dashboard -->
@@ -45,10 +66,12 @@
             <div class="dashboard-grid">
                 <!-- Weather Widget -->
                 <div class="widget weather-widget glass-panel">
-                    <h3>Clima Actual</h3>
+                    <h3>Tu Clima Exacto <span id="loc-status" class="loc-status"></span></h3>
                     <div id="weather-data" class="weather-content">
-                        <div class="spinner"></div>
-                        <p>Cargando clima...</p>
+                        <!-- Skeleton Loader initially -->
+                        <div class="skeleton skeleton-icon"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text-small"></div>
                     </div>
                 </div>
                 
@@ -56,8 +79,11 @@
                 <div class="widget tasks-widget glass-panel">
                     <h3>Tus Tareas</h3>
                     <form id="task-form">
-                        <input type="text" id="task-title" placeholder="¿Qué necesitas hacer?" required>
-                        <button type="submit" class="btn-primary">Agregar</button>
+                        <div class="input-group">
+                            <input type="text" id="task-title" required placeholder=" ">
+                            <label for="task-title">¿Qué necesitas hacer?</label>
+                        </div>
+                        <button type="submit" class="btn-primary btn-add">Agregar</button>
                     </form>
                     <ul id="task-list" class="task-list">
                         <!-- Tasks will be injected here -->
